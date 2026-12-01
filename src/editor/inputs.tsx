@@ -16,7 +16,9 @@ export function BetragInput({
   suffix?: string
 }) {
   const [draft, setDraft] = useState<string | null>(null)
-  useEffect(() => setDraft(null), [value])
+  useEffect(() => {
+    setDraft(null)
+  }, [value])
   return (
     <span className="betrag">
       <input
@@ -50,7 +52,9 @@ export function KontenDatalist() {
 
 export function KontoInput({ value, onChange, disabled }: { value: string; onChange: (s: string) => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(value)
-  useEffect(() => setDraft(value), [value])
+  useEffect(() => {
+    setDraft(value)
+  }, [value])
   return (
     <input
       className="konto"

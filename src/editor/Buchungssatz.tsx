@@ -23,7 +23,8 @@ function BuchungView({ node, updateAttributes, editor, selected }: NodeViewProps
     updateAttributes({ lines: lines.map((l, j) => (j === i ? { ...l, ...patch } : l)) })
   const add = (seite: 'S' | 'H') => {
     // Haben-Zeilen stehen immer nach den Soll-Zeilen
-    const next = [...lines, { seite, konto: '', betrag: seite === 'H' && diff > 0 ? diff : 0 }]
+    const missing = seite === 'H' ? diff : -diff
+    const next = [...lines, { seite, konto: '', betrag: missing > 0 ? missing : 0 }]
     updateAttributes({ lines: [...next.filter((l) => l.seite === 'S'), ...next.filter((l) => l.seite === 'H')] })
   }
   const remove = (i: number) => updateAttributes({ lines: lines.filter((_, j) => j !== i) })
@@ -56,7 +57,7 @@ function BuchungView({ node, updateAttributes, editor, selected }: NodeViewProps
           onBlur={(e) => e.target.value !== text && updateAttributes({ text: e.target.value })}
         />
         <span className={`balance ${diff === 0 ? 'ok' : 'bad'}`}>
-          {diff === 0 ? `Soll = Haben · ${fmt(sumS)}` : `Differenz ${fmt(Math.abs(diff))} im ${diff > 0 ? 'Haben' : 'Soll'}`}
+          {diff === 0 ? `Soll = Haben · ${fmt(sumS)}` : `${fmt(Math.abs(diff))} fehlen im ${diff > 0 ? 'Haben' : 'Soll'}`}
         </span>
       </div>
       <div className="bs-body">

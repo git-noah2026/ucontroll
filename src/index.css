@@ -1327,11 +1327,12 @@ kbd {
 .formel-tex {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   min-height: 70px;
   overflow-x: auto;
   overflow-y: hidden;
-  font-size: 13px;
+  font-size: 11px;
+  scrollbar-width: none;
 }
 .formel-tex .katex-display {
   margin: 0;

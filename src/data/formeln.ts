@@ -13,10 +13,10 @@ export const FORMELN: Formel[] = [
   { id: 'brutto', jahrgang: 1, title: 'Brutto aus Netto', latex: '\\text{Brutto} = \\text{Netto} \\cdot \\left(1 + \\tfrac{\\text{USt-Satz}}{100}\\right)', desc: 'Normalsteuersatz in Österreich: 20 %.' },
   { id: 'netto', jahrgang: 1, title: 'Netto aus Brutto', latex: '\\text{Netto} = \\frac{\\text{Brutto}}{1{,}2}', desc: 'Bei 20 % USt; bei 10 % durch 1,1 dividieren.' },
   { id: 'zahllast', jahrgang: 1, title: 'USt-Zahllast', latex: '\\text{Zahllast} = \\text{USt} - \\text{VSt}', desc: 'Negativ = Vorsteuer-Guthaben beim Finanzamt.' },
-  { id: 'einstandspreis', jahrgang: 1, title: 'Einstandspreis', latex: '\\text{EP} = \\text{LP} - \\text{Rabatt} - \\text{Skonto} + \\text{Bezugskosten}', desc: 'Listenpreis → Zielpreis → Kassapreis → Einstandspreis.' },
-  { id: 'erfolg', jahrgang: 1, title: 'Gewinn (GuV)', latex: '\\text{Gewinn} = \\text{Erträge} - \\text{Aufwendungen}', desc: 'Saldo des GuV-Kontos.' },
+  { id: 'einstandspreis', jahrgang: 1, title: 'Einstandspreis', latex: '\\text{EP} = \\text{LP} - \\text{Rab} - \\text{Sko} + \\text{BzK}', desc: 'Listenpreis − Rabatt = Zielpreis − Skonto = Kassapreis + Bezugskosten.' },
+  { id: 'erfolg', jahrgang: 1, title: 'Gewinn (GuV)', latex: 'G = \\sum \\text{Ertrag} - \\sum \\text{Aufwand}', desc: 'Saldo des GuV-Kontos.' },
   { id: 'ek-vergleich', jahrgang: 1, title: 'Gewinn durch EK-Vergleich', latex: 'G = \\text{EK}_{\\text{Ende}} - \\text{EK}_{\\text{Anf}} + \\text{PE} - \\text{PEinl}', desc: 'PE = Privatentnahmen, PEinl = Privateinlagen.' },
-  { id: 'ea', jahrgang: 1, title: 'E/A-Rechnung', latex: '\\text{Gewinn} = \\text{Betriebseinnahmen} - \\text{Betriebsausgaben}', desc: 'Zufluss-Abfluss-Prinzip (Ausnahme: Anlagen über AfA).' },
+  { id: 'ea', jahrgang: 1, title: 'E/A-Rechnung', latex: 'G = BE - BA', desc: 'Betriebseinnahmen − Betriebsausgaben; Zufluss-Abfluss-Prinzip (Anlagen über AfA).' },
 
   // 2. Jahrgang
   { id: 'afa-linear', jahrgang: 2, title: 'Lineare AfA', latex: '\\text{AfA} = \\frac{\\text{AK}}{\\text{ND}}', desc: 'Anschaffungskosten durch Nutzungsdauer in Jahren.' },

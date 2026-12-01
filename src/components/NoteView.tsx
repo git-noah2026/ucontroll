@@ -58,7 +58,9 @@ export function NoteView({ note, onClose }: { note: Note; onClose: () => void })
     lastSaved.current = note.content
   }, [editor, note.content])
 
-  useEffect(() => editor?.setEditable(!trashed), [editor, trashed])
+  useEffect(() => {
+    editor?.setEditable(!trashed)
+  }, [editor, trashed])
 
   const folder = folders.find((f) => f.id === note.folderId)
   const addTag = () => {

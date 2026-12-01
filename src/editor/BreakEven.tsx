@@ -54,15 +54,19 @@ function BreakEvenView({ node, updateAttributes, editor, selected }: NodeViewPro
       </div>
       <div className="be-params">
         <label>
-          Fixkosten K<sub>f</sub>
+          <span>
+            Fixkosten K<sub>f</sub>
+          </span>
           <BetragInput value={kf} disabled={ro} suffix="€" onChange={(v) => updateAttributes({ fixkosten: v })} />
         </label>
         <label>
-          Preis p
+          <span>Preis p</span>
           <BetragInput value={p} disabled={ro} suffix="€" onChange={(v) => updateAttributes({ preis: v })} />
         </label>
         <label>
-          variable Stückkosten k<sub>v</sub>
+          <span>
+            variable Stückkosten k<sub>v</sub>
+          </span>
           <BetragInput value={kv} disabled={ro} suffix="€" onChange={(v) => updateAttributes({ kv: v })} />
         </label>
         <div className="be-db">

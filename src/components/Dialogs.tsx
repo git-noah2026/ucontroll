@@ -57,8 +57,12 @@ export function SearchDialog({ onClose, setView }: { onClose: () => void; setVie
     return out.slice(0, 40)
   }, [q, notes, setView])
 
-  useEffect(() => setSel(0), [q])
-  useEffect(() => listRef.current?.children[sel]?.scrollIntoView({ block: 'nearest' }), [sel])
+  useEffect(() => {
+    setSel(0)
+  }, [q])
+  useEffect(() => {
+    listRef.current?.children[sel]?.scrollIntoView({ block: 'nearest' })
+  }, [sel])
 
   const choose = (i: number) => {
     results[i]?.go()

@@ -125,6 +125,19 @@ export function NoteListView({ view, setView }: { view: View; setView: (v: View)
   )
 }
 
+/** Verkleinert eine gerenderte Formel, bis sie in ihre Karte passt. */
+function fitWidth(el: HTMLElement | null) {
+  if (!el) return
+  requestAnimationFrame(() => {
+    let size = 11
+    el.style.fontSize = ''
+    while (el.scrollWidth > el.clientWidth + 1 && size > 6.5) {
+      size -= 0.5
+      el.style.fontSize = `${size}px`
+    }
+  })
+}
+
 function JgFilter({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   return (
     <div className="seg" role="group" aria-label="Jahrgang filtern">
@@ -183,7 +196,7 @@ export function FormelnView({ lastNoteId, setView }: { lastNoteId: string | null
         {list.map((f) => (
           <button key={f.id} className="card formel-card" onClick={() => insert(f.latex, f.title)} title="In Notiz einfügen">
             <span className="jg-badge">{f.jahrgang}. Jahrgang</span>
-            <span className="formel-tex" dangerouslySetInnerHTML={{ __html: renderTex(f.latex) }} />
+            <span className="formel-tex" ref={fitWidth} dangerouslySetInnerHTML={{ __html: renderTex(f.latex) }} />
             <strong>{f.title}</strong>
             <small>{f.desc}</small>
             <span className="card-plus" aria-hidden="true">
