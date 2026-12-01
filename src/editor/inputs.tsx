@@ -59,6 +59,7 @@ export function KontoInput({ value, onChange, disabled }: { value: string; onCha
     <input
       className="konto"
       list="konten"
+      title={draft}
       disabled={disabled}
       placeholder="Konto, z. B. 2800 Bank"
       value={draft}

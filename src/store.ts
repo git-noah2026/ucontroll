@@ -215,7 +215,10 @@ export function plainText(c: JSONContent | undefined): string {
   if (c.type === 'mathBlock') return ` ${c.attrs?.latex ?? ''} `
   if (c.type === 'tKonto') return ` ${c.attrs?.name ?? ''} `
   if (c.type === 'buchungssatz')
-    return ' ' + ((c.attrs?.lines ?? []) as { konto: string }[]).map((l) => l.konto).join(' ') + ' '
+    return ` ${c.attrs?.text ?? ''} ` + ((c.attrs?.lines ?? []) as { konto: string }[]).map((l) => l.konto).join(' ') + ' '
+  if (c.type === 'sheet')
+    return ` ${c.attrs?.title ?? ''} ` + Object.values((c.attrs?.cells ?? {}) as Record<string, string>).filter((v) => !v.startsWith('=') || /^=\s/.test(v)).join(' ') + '\n'
+  if (c.type === 'merke' && c.attrs?.titel) return ` ${c.attrs.titel}: ` + (c.content ?? []).map(plainText).join('')
   const inner = (c.content ?? []).map(plainText).join(c.type === 'doc' ? '\n' : '')
   return ['paragraph', 'heading', 'listItem'].includes(c.type ?? '') ? inner + '\n' : inner
 }

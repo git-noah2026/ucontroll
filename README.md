@@ -6,14 +6,15 @@ Mitschriften für **Unternehmensrechnung und Controlling** an der HAK – ein No
 
 - **Notizen in Ordnern** (1.–5. Jahrgang vorbereitet), Favoriten, Schlagwörter, Papierkorb, Suche mit `Strg+K`
 - **Editor mit UC-Bausteinen**
-  - **Buchungssatz** mit Kontovorschlägen aus dem Einheitskontenrahmen und Soll-Haben-Prüfung
+  - **Buchungssatz** in Links-Rechts-Ansicht (Soll | Haben, mit Summen) oder als „Soll an Haben“, Kontovorschläge aus dem Kontenrahmen, Soll-Haben-Prüfung und „+ Steuer“ (ergänzt VSt/USt und passt das Gegenkonto an)
+  - **Rechenblatt** – Tabellenkalkulation mit Excel-Formeln in deutscher Schreibweise (`=SUMME(B2:B5)`, `=WENN(B4>6;0,5;1)`, `$B$2`, SVERWEIS, RUNDEN, NBW/RMZ …), Formelleiste, Zellbezüge per Klick, Strg+D, Kopieren/Einfügen mit Excel, Zahlenformate, Eingabefelder, Summen- und Ergebnislinien
+  - **29 Rechenblatt-Vorlagen**: Abschreibungsplan (linear/degressiv, Halbjahresregel), Gehaltsabrechnung mit Tarifstufen, Sonderzahlung, UVA, E/A-Rechnung, Handels-, Differenz-, Zuschlags- und Äquivalenzziffernkalkulation, BAB, DB-Rechnung, Zusatzauftrag, Forderungs-, Fremdwährungs- und Vorratsbewertung, Rechnungsabgrenzung, Gewinnverteilung, Mehr-Weniger-Rechnung, Kennzahlen/URG, Plankosten, Finanzplan …
+  - **Kästen**: Merke, Definition, Beispiel, Achtung, Aufgabe, Lösung (aufklappbar) und Textfeld – jeweils mit eigener Überschrift
   - **T-Konto** mit automatischer Summe und Saldo
   - **Formel** (LaTeX, gerendert mit KaTeX)
-  - **Tabelle** für Kalkulationsschema, BAB, Lohnabrechnung
   - **Break-even-Diagramm** mit Kosten-/Erlösgerade, Gewinn- und Verlustzone
-  - **Merke-Box**
 - **Formelsammlung** mit Kennzahlen aus allen Jahrgängen – ein Klick fügt sie in die offene Notiz ein
-- **Lehrplan & Vorlagen**: Themen pro Jahrgang, die eine Notiz mit Gliederung anlegen
+- **Lehrplan & Vorlagen**: 49 Themen nach Semestern gemäß Lehrplan der HAK, Pflichtgegenstand Unternehmensrechnung (BGBl. Nr. 895/1994 idF BGBl. II Nr. 250/2021, Anlage A1) – jede Vorlage mit Buchungssätzen, Rechenblättern, Kästen, Aufgaben und Lösungen
 - **Lokal zuerst**: alles wird sofort im Browser gespeichert; mit Konto zusätzlich über **Supabase** zwischen Geräten synchronisiert
 - Backup als JSON herunterladen und importieren, helles und dunkles Design, Druck/PDF
 

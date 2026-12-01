@@ -230,10 +230,14 @@ export function LehrplanView({ setView }: { setView: (v: View) => void }) {
         <input className="search-input" placeholder="Themen durchsuchen" value={q} onChange={(e) => setQ(e.target.value)} />
         <JgFilter value={jg} onChange={setJg} />
       </div>
-      <p className="hint-line">Wähle ein Thema – U+Controll legt eine Notiz mit Gliederung an, oft schon mit Buchungssatz, Formel oder Diagramm.</p>
+      <p className="hint-line">
+        Wähle ein Thema – U+Controll legt eine Notiz mit Gliederung an: Buchungssätze, Rechenblätter mit Excel-Formeln, Merk- und Definitionskästen,
+        Aufgaben und Lösungen.
+      </p>
       {LEHRPLAN.filter((j) => !jg || j.nr === jg).map((j) => {
         const themen = j.themen.filter((t) => !s || t.title.toLowerCase().includes(s))
         if (!themen.length) return null
+        const sems = [...new Set(themen.map((t) => t.sem))]
         return (
           <section key={j.nr} className="jg-section">
             <div className="jg-head">
@@ -243,20 +247,28 @@ export function LehrplanView({ setView }: { setView: (v: View) => void }) {
                 <small>{j.themen.length} Themen</small>
               </div>
             </div>
-            <div className="topic-list">
-              {themen.map((t) => (
-                <button key={t.id} className="topic" onClick={() => use(j.nr, t.title, t.body)}>
-                  <span>{t.title}</span>
-                  <Icon name="plus" size={14} />
-                </button>
-              ))}
-            </div>
+            {sems.map((sem) => (
+              <div key={sem} className="sem-group">
+                <div className="sem-label">{sem}. Semester</div>
+                <div className="topic-list">
+                  {themen
+                    .filter((t) => t.sem === sem)
+                    .map((t) => (
+                      <button key={t.id} className="topic" onClick={() => use(j.nr, t.title, t.body)}>
+                        <span>{t.title}</span>
+                        <Icon name="plus" size={14} />
+                      </button>
+                    ))}
+                </div>
+              </div>
+            ))}
           </section>
         )
       })}
       <p className="footnote">
-        Orientiert sich am HAK-Lehrplan für Unternehmensrechnung (Rechnungswesen und Controlling). Schulautonome Schwerpunkte und die Aufteilung auf
-        die Jahrgänge können an deiner Schule abweichen.
+        Gliederung nach dem Lehrplan der Handelsakademie, Pflichtgegenstand Unternehmensrechnung (BGBl. Nr. 895/1994 idF BGBl. II Nr. 250/2021, Anlage
+        A1). Gesetzliche Sätze und Grenzen in den Rechenblättern sind Beispielwerte – trage die aktuellen Werte aus dem Unterricht ein. Schulautonome
+        Schwerpunkte können abweichen.
       </p>
     </main>
   )

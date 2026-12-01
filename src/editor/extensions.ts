@@ -2,10 +2,11 @@ import Highlight from '@tiptap/extension-highlight'
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table'
 import { Placeholder } from '@tiptap/extensions'
 import StarterKit from '@tiptap/starter-kit'
+import { Sheet } from '../sheet/Sheet'
 import { BreakEven } from './BreakEven'
 import { Buchungssatz } from './Buchungssatz'
+import { Callout } from './Callout'
 import { MathBlock } from './MathBlock'
-import { Merke } from './Merke'
 import { TKonto } from './TKonto'
 
 export const extensions = [
@@ -15,15 +16,17 @@ export const extensions = [
   }),
   Highlight,
   Placeholder.configure({
-    placeholder: ({ node }) => (node.type.name === 'heading' ? 'Überschrift' : 'Schreib los … oder füge oben einen Buchungssatz ein'),
+    includeChildren: true,
+    placeholder: ({ node }) => (node.type.name === 'heading' ? 'Überschrift' : 'Schreib los … oder füge oben einen Baustein ein'),
   }),
   Table.configure({ resizable: false }),
   TableRow,
   TableHeader,
   TableCell,
   MathBlock,
-  Merke,
+  Callout,
   Buchungssatz,
   TKonto,
   BreakEven,
+  Sheet,
 ]
